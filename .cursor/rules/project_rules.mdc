@@ -1,0 +1,81 @@
+---
+alwaysApply: true
+---
+
+# AI 多模态项目前端开发规范（简化版）
+
+**技术栈**：Vue 3.5、Element Plus、Pinia、Vite、Sass  
+**目标**：构建高质量、可维护、可扩展的多模态应用前端
+**要求**: 针对需求请给出最优解决方案和最佳代码设计思路
+
+## 核心原则
+
+-   分层设计：组件（UI）、Store（状态和业务）、Service（API）、Utils（工具）、Router（路由）、Config（配置）
+-   组件化、状态集中（Pinia）、响应式、自适应设计
+-   性能优化：懒加载、代码分割、缓存
+
+## 命名规范
+
+| 类型       | 规范             | 示例              |
+| ---------- | ---------------- | ----------------- |
+| 组件/页面  | PascalCase       | `UserProfile.vue` |
+| 工具/Store | camelCase        | `apiClient.js`    |
+| 变量/函数  | camelCase        | `getUserInfo`     |
+| CSS 类名   | kebab-case       | `user-profile`    |
+| 常量       | UPPER_SNAKE_CASE | `API_BASE_URL`    |
+
+-   **视图层(View)**: Vue 组件，负责 UI 展示和用户交互
+-   **状态管理层(Store)**: Pinia 状态管理，全局状态和业务逻辑
+-   **服务层(Service)**: API 调用封装，数据处理和转换
+-   **工具层(Utils)**: 公共工具函数，辅助方法
+-   **路由层(Router)**: 页面路由管理，权限控制
+-   **配置层(Config)**: 环境配置，常量定义
+
+-   `<style lang="scss" scoped>`
+-   BEM 命名，变量统一管理
+
+## 组件开发
+
+-   推荐 `<script setup>` + Composition API，响应式用 `ref`/`reactive`，计算属性用 `computed`
+
+## 状态管理（Pinia）
+
+-   文件命名：`useFeatureStore.js`，用 `defineStore` 定义
+-   State、getter、action 分离
+-   异步操作 推荐 async/await
+
+## API 调用
+
+-   用 axios，统一封装，拦截器处理错误
+
+## 路由管理
+
+-   文件、路径用 kebab-case，支持路由守卫和懒加载
+
+## 响应式设计
+
+-   设置断点变量和函数（mixin），移动端优先
+
+## 性能优化
+
+-   路由/组件懒加载，HTTP/组件/数据缓存，图片懒加载
+
+## 错误处理
+
+-   全局错误处理器，组件可用 `<ErrorBoundary>`
+
+## 其它注意事项
+
+-   熟悉入口（main.js）、路由（router）、样式（styles/）、工具（utils/）
+-   遵循代码复用、简洁、注释、ESLint
+-   Element Plus 图标已全局注册
+-   TypeScript 可选
+
+## 部署与构建
+
+-   用 Vite，合理拆分配置
+-   建议流程：`npm run build` → CDN → 服务器支持 SPA → HTTPS/缓存
+
+---
+
+**注意**：“&&” 不是有效语句分隔符。

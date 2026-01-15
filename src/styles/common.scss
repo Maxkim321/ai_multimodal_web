@@ -1,0 +1,376 @@
+@use 'variables' as *;
+@use 'reset';
+
+// 滚动条美化
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: $gray-light;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+
+    &:hover {
+        background: #a8a8a8;
+    }
+}
+
+::-webkit-scrollbar-corner {
+    background: $gray-light;
+}
+
+// Firefox 滚动条样式
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #c1c1c1 $gray-light;
+}
+
+// Element UI 按钮样式覆盖
+.el-button {
+    &--primary {
+        background-color: $primary !important;
+        border-color: $primary !important;
+
+        &:hover,
+        &:focus {
+            background-color: $primary-dark !important;
+            border-color: $primary-dark !important;
+        }
+
+        &:active {
+            background-color: #d97706 !important;
+            border-color: #d97706 !important;
+        }
+    }
+
+    &--text {
+        color: $primary !important;
+
+        &:hover,
+        &:focus {
+            color: $primary-dark !important;
+        }
+    }
+
+    &--link {
+        color: $primary !important;
+
+        &:hover,
+        &:focus {
+            color: $primary-dark !important;
+        }
+    }
+}
+
+// 表格基础样式
+.el-table {
+    border: 1px solid #ebeef5;
+    border-radius: 4px;
+
+    th.el-table__cell {
+        background-color: #f5f7fa !important;
+        color: $gray-dark;
+        font-weight: 600;
+        border-bottom: 1px solid #ebeef5;
+    }
+
+    td.el-table__cell {
+        border-bottom: 1px solid #ebeef5;
+    }
+
+    &--border {
+        border: 1px solid #ebeef5;
+
+        th.el-table__cell,
+        td.el-table__cell {
+            border-right: 1px solid #ebeef5;
+        }
+    }
+
+    &--striped {
+        .el-table__row--striped {
+            td.el-table__cell {
+                background-color: $gray-light;
+            }
+        }
+    }
+}
+
+// 通用工具类
+
+.flex_center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex_between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.flex_column {
+    display: flex;
+    flex-direction: column;
+}
+
+// 间距工具类
+.m_0 {
+    margin: 0;
+}
+.m_sm {
+    margin: 8px;
+}
+.m_md {
+    margin: 16px;
+}
+.m_lg {
+    margin: 24px;
+}
+
+.mt_0 {
+    margin-top: 0;
+}
+.mt_sm {
+    margin-top: 8px;
+}
+.mt_md {
+    margin-top: 16px;
+}
+.mt_lg {
+    margin-top: 24px;
+}
+
+.mb_0 {
+    margin-bottom: 0;
+}
+.mb_sm {
+    margin-bottom: 8px;
+}
+.mb_md {
+    margin-bottom: 16px;
+}
+.mb_lg {
+    margin-bottom: 24px;
+}
+
+.ml_0 {
+    margin-left: 0;
+}
+.ml_sm {
+    margin-left: 8px;
+}
+.ml_md {
+    margin-left: 16px;
+}
+.ml_lg {
+    margin-left: 24px;
+}
+
+.mr_0 {
+    margin-right: 0;
+}
+.mr_sm {
+    margin-right: 8px;
+}
+.mr_md {
+    margin-right: 16px;
+}
+.mr_lg {
+    margin-right: 24px;
+}
+
+.p_0 {
+    padding: 0;
+}
+.p_sm {
+    padding: 8px;
+}
+.p_md {
+    padding: 16px;
+}
+.p_lg {
+    padding: 24px;
+}
+
+.pt_0 {
+    padding-top: 0;
+}
+.pt_sm {
+    padding-top: 8px;
+}
+.pt_md {
+    padding-top: 16px;
+}
+.pt_lg {
+    padding-top: 24px;
+}
+
+.pb_0 {
+    padding-bottom: 0;
+}
+.pb_sm {
+    padding-bottom: 8px;
+}
+.pb_md {
+    padding-bottom: 16px;
+}
+.pb_lg {
+    padding-bottom: 24px;
+}
+
+.pl_0 {
+    padding-left: 0;
+}
+.pl_sm {
+    padding-left: 8px;
+}
+.pl_md {
+    padding-left: 16px;
+}
+.pl_lg {
+    padding-left: 24px;
+}
+
+.pr_0 {
+    padding-right: 0;
+}
+.pr_sm {
+    padding-right: 8px;
+}
+.pr_md {
+    padding-right: 16px;
+}
+.pr_lg {
+    padding-right: 24px;
+}
+
+// 文字工具类
+.text_sm {
+    font-size: 12px;
+}
+.text_base {
+    font-size: 14px;
+}
+.text_lg {
+    font-size: 16px;
+}
+
+.font_normal {
+    font-weight: 400;
+}
+.font_medium {
+    font-weight: 500;
+}
+.font_semibold {
+    font-weight: 600;
+}
+.font_bold {
+    font-weight: 700;
+}
+
+// 颜色工具类
+.text_primary {
+    color: $primary;
+}
+.text_gray {
+    color: $gray;
+}
+.text_gray_dark {
+    color: $gray-dark;
+}
+.text_white {
+    color: $white;
+}
+
+.bg_primary {
+    background-color: $primary;
+}
+.bg_gray_light {
+    background-color: $gray-light;
+}
+.bg_white {
+    background-color: $white;
+}
+
+// 边框工具类
+.border {
+    border: 1px solid #ebeef5;
+}
+.border_t {
+    border-top: 1px solid #ebeef5;
+}
+.border_b {
+    border-bottom: 1px solid #ebeef5;
+}
+.border_l {
+    border-left: 1px solid #ebeef5;
+}
+.border_r {
+    border-right: 1px solid #ebeef5;
+}
+
+.rounded {
+    border-radius: 4px;
+}
+.rounded_sm {
+    border-radius: 2px;
+}
+.rounded_lg {
+    border-radius: 8px;
+}
+
+// 阴影工具类
+.shadow_sm {
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+.shadow_md {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+.shadow_lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+// 过渡工具类
+.transition {
+    transition: all 0.3s ease;
+}
+.transition_fast {
+    transition: all 0.15s ease;
+}
+.transition_slow {
+    transition: all 0.5s ease;
+}
+
+// 显示工具类
+.hidden {
+    display: none;
+}
+.visible {
+    display: block;
+}
+
+// 文本对齐工具类
+.text_center {
+    text-align: center;
+}
+.text_left {
+    text-align: left;
+}
+.text_right {
+    text-align: right;
+}
+
+// 容器工具类
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+}

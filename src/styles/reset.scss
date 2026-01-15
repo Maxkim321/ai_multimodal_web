@@ -1,0 +1,203 @@
+@use 'variables' as *;
+
+// 全局重置样式
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+// HTML 和 body 基础样式
+html {
+    font-size: $font-large;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: $font-family;
+    font-size: $font-large;
+    line-height: 1.5;
+    color: $gray-dark;
+    background-color: $white;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+// 标题重置
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: $spacing-sm;
+}
+
+h1 {
+    font-size: 2rem;
+}
+h2 {
+    font-size: 1.75rem;
+}
+h3 {
+    font-size: 1.5rem;
+}
+h4 {
+    font-size: 1.25rem;
+}
+h5 {
+    font-size: 1.125rem;
+}
+h6 {
+    font-size: 1rem;
+}
+
+// 段落重置
+p {
+    margin-bottom: $spacing-sm;
+}
+
+// 列表重置
+ul,
+ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+// 链接重置
+a {
+    color: $primary;
+    text-decoration: none;
+    transition: $transition-fast;
+
+    &:hover {
+        color: $primary-dark;
+    }
+
+    &:focus {
+        outline: 2px solid $primary;
+        outline-offset: 2px;
+    }
+}
+
+// 图片重置
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border: 0;
+}
+
+// 表单元素重置
+input,
+button,
+textarea,
+select {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+
+    &:focus {
+        outline: 2px solid $primary;
+        outline-offset: 2px;
+    }
+}
+
+input,
+textarea,
+select {
+    &::placeholder {
+        color: $gray;
+    }
+
+    &:focus {
+        outline: 2px solid $primary;
+        outline-offset: 2px;
+    }
+}
+
+// 表格重置
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    width: 100%;
+}
+
+// 引用重置
+blockquote {
+    margin: 0;
+    padding: $spacing-sm $spacing-md;
+    border-left: 4px solid $primary;
+    background-color: $gray-light;
+}
+
+// 代码重置
+code {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    background-color: $gray-light;
+    padding: 2px 4px;
+    border-radius: $border-radius;
+    font-size: 0.875em;
+}
+
+pre {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    background-color: $gray-light;
+    padding: $spacing-md;
+    border-radius: $border-radius;
+    overflow-x: auto;
+
+    code {
+        background: none;
+        padding: 0;
+    }
+}
+
+// 水平线重置
+hr {
+    border: none;
+    border-top: 1px solid $border-color;
+    margin: $spacing-md 0;
+}
+
+// 移除默认的按钮样式
+button::-moz-focus-inner,
+input::-moz-focus-inner {
+    border: 0;
+    padding: 0;
+}
+
+// 移除默认的输入框样式
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+}
+
+// 移除默认的数字输入框箭头
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type='number'] {
+    -moz-appearance: textfield;
+}

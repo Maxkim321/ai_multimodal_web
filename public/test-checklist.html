@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>项目功能点测试清单</title>
+        <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css" />
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                padding: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+                    Arial, sans-serif;
+                min-height: 100vh;
+            }
+
+            .container {
+                max-width: 1400px;
+                margin: 0 auto;
+                background: #ffffff;
+                border-radius: 16px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+                overflow: hidden;
+            }
+
+            .header {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 24px 32px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+            }
+
+            .header h2 {
+                margin: 0;
+                font-size: 28px;
+                font-weight: 600;
+            }
+
+            .header-actions {
+                display: flex;
+                gap: 12px;
+            }
+
+            .content {
+                padding: 32px;
+            }
+
+            .info-tip {
+                background: #f0f4ff;
+                border-left: 4px solid #667eea;
+                padding: 20px;
+                border-radius: 8px;
+                margin-bottom: 24px;
+                color: #333;
+                font-size: 16px;
+                line-height: 1.6;
+            }
+
+            .info-tip code {
+                background: #e0e7ff;
+                padding: 2px 8px;
+                border-radius: 4px;
+                font-size: 14px;
+            }
+
+            .stats-bar {
+                display: flex;
+                gap: 16px;
+                margin-bottom: 24px;
+                padding: 16px;
+                background: #f8f9fa;
+                border-radius: 8px;
+            }
+
+            .stat-item {
+                flex: 1;
+                text-align: center;
+                padding: 12px;
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            }
+
+            .stat-value {
+                font-size: 32px;
+                font-weight: 700;
+                color: #667eea;
+            }
+
+            .stat-label {
+                font-size: 14px;
+                color: #666;
+                margin-top: 4px;
+            }
+
+            .category-item {
+                margin-bottom: 16px;
+                border: 1px solid #e5e7eb;
+                border-radius: 12px;
+                overflow: hidden;
+                background: white;
+                transition: all 0.3s ease;
+            }
+
+            .category-item:hover {
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+
+            .category-header {
+                background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+                padding: 16px 20px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            .category-name-input {
+                flex: 1;
+            }
+
+            .category-actions {
+                display: flex;
+                gap: 8px;
+            }
+
+            .category-body {
+                padding: 16px 20px;
+            }
+
+            .test-item {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                padding: 20px;
+                margin-bottom: 12px;
+                background: #f8f9fa;
+                border-radius: 8px;
+                border-left: 4px solid transparent;
+                transition: all 0.2s ease;
+                width: 100%;
+            }
+
+            .test-item:hover {
+                background: #f0f4ff;
+                border-left-color: #667eea;
+            }
+
+            .test-item.done {
+                background: #f0fdf4;
+                border-left-color: #10b981;
+            }
+
+            .test-item.done .test-title-input :deep(.el-input__inner),
+            .test-item.done .test-desc-input :deep(.el-textarea__inner) {
+                text-decoration: line-through;
+                color: #6b7280;
+            }
+
+            .test-title-row {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                width: 100%;
+            }
+
+            .test-checkbox {
+                flex-shrink: 0;
+            }
+
+            .priority-indicator {
+                padding: 4px 10px;
+                border-radius: 6px;
+                font-size: 12px;
+                font-weight: 600;
+                flex-shrink: 0;
+                white-space: nowrap;
+                min-width: 36px;
+                text-align: center;
+            }
+
+            .priority-p0 {
+                background: #fee2e2;
+                color: #dc2626;
+            }
+
+            .priority-p1 {
+                background: #fef3c7;
+                color: #d97706;
+            }
+
+            .priority-p2 {
+                background: #e0e7ff;
+                color: #4338ca;
+            }
+
+            .priority-p3 {
+                background: #f3e8ff;
+                color: #9333ea;
+            }
+
+            .test-title-input {
+                flex: 1;
+                font-size: 17px;
+                min-width: 0;
+            }
+
+            .test-desc-input {
+                font-size: 15px;
+                width: 100%;
+            }
+
+            .test-desc-input :deep(.el-textarea__inner) {
+                min-height: 60px;
+                line-height: 1.6;
+            }
+
+            .test-delete-btn {
+                flex-shrink: 0;
+            }
+
+            .empty-state {
+                text-align: center;
+                padding: 32px;
+                color: #9ca3af;
+            }
+
+            .empty-state-icon {
+                font-size: 48px;
+                margin-bottom: 8px;
+            }
+
+            .save-hint {
+                position: fixed;
+                bottom: 24px;
+                right: 24px;
+                background: #667eea;
+                color: white;
+                padding: 12px 24px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+                font-size: 14px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .auto-save-indicator {
+                position: fixed;
+                bottom: 24px;
+                left: 24px;
+                background: #10b981;
+                color: white;
+                padding: 12px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+                font-size: 14px;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                z-index: 1000;
+                transition: all 0.3s ease;
+            }
+
+            .auto-save-indicator.hidden {
+                opacity: 0;
+                transform: translateY(-20px);
+                pointer-events: none;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="app" class="container">
+            <div class="header">
+                <h2>📋 项目功能点测试清单</h2>
+                <div class="header-actions">
+                    <el-button type="primary" size="large" @click="addCategory">
+                        <el-icon><Plus /></el-icon>
+                        新增分类
+                    </el-button>
+                    <el-button type="success" size="large" :loading="saving" @click="saveToFile">
+                        <el-icon><Download /></el-icon>
+                        保存到文件
+                    </el-button>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="info-tip">
+                    💡
+                    <strong>使用说明：</strong
+                    >本页面用于管理和测试项目功能点。所有操作会自动保存到本地存储。修改后会自动保存，无需手动操作。点击"保存到文件"按钮可下载文件备份。
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <div class="stat-value">{{ totalCategories }}</div>
+                        <div class="stat-label">分类总数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">{{ totalItems }}</div>
+                        <div class="stat-label">用例总数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">{{ completedItems }}</div>
+                        <div class="stat-label">已完成</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">{{ completionRate }}%</div>
+                        <div class="stat-label">完成率</div>
+                    </div>
+                </div>
+
+                <el-collapse v-model="activeNames" accordion>
+                    <el-collapse-item v-for="(cat, cIdx) in list" :key="cat.id" :name="cat.id">
+                        <template #title>
+                            <div style="display: flex; align-items: center; gap: 12px; width: 100%">
+                                <el-input
+                                    v-model="cat.name"
+                                    placeholder="分类名称"
+                                    size="large"
+                                    class="category-name-input"
+                                    @click.stop />
+                                <div class="category-actions">
+                                    <el-button
+                                        size="large"
+                                        type="primary"
+                                        @click.stop="addItem(cIdx)">
+                                        <el-icon><Plus /></el-icon>
+                                        新增用例
+                                    </el-button>
+                                    <el-button
+                                        size="large"
+                                        type="danger"
+                                        @click.stop="removeCategory(cIdx)">
+                                        <el-icon><Delete /></el-icon>
+                                        删除分类
+                                    </el-button>
+                                </div>
+                            </div>
+                        </template>
+
+                        <div v-if="cat.items.length === 0" class="empty-state">
+                            <div class="empty-state-icon">📝</div>
+                            <div>暂无用例，点击"新增用例"添加测试用例</div>
+                        </div>
+
+                        <div
+                            v-for="(it, iIdx) in cat.items"
+                            :key="it.id"
+                            class="test-item"
+                            :class="{ done: it.done }">
+                            <div class="test-title-row">
+                                <el-checkbox v-model="it.done" class="test-checkbox" />
+                                <span
+                                    class="priority-indicator"
+                                    :class="`priority-${it.priority.toLowerCase()}`">
+                                    {{ it.priority }}
+                                </span>
+                                <el-input
+                                    v-model="it.title"
+                                    placeholder="请输入用例标题"
+                                    class="test-title-input"
+                                    size="large" />
+                                <el-button
+                                    size="large"
+                                    type="danger"
+                                    @click="removeItem(cIdx, iIdx)"
+                                    circle
+                                    class="test-delete-btn">
+                                    <el-icon><Delete /></el-icon>
+                                </el-button>
+                            </div>
+                            <el-input
+                                v-model="it.desc"
+                                type="textarea"
+                                :rows="2"
+                                placeholder="请输入测试步骤和期望结果（可选）"
+                                class="test-desc-input"
+                                size="large" />
+                        </div>
+                    </el-collapse-item>
+                </el-collapse>
+            </div>
+        </div>
+
+        <!-- 自动保存提示 -->
+        <div class="auto-save-indicator" :class="{ hidden: !showAutoSaveHint }">
+            <el-icon><Check /></el-icon>
+            <span>已自动保存</span>
+        </div>
+
+        <!-- 载入初始数据 -->
+        <script src="./checklistData.js"></script>
+
+        <!-- Vue / Element Plus CDN -->
+        <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+        <script src="https://unpkg.com/element-plus"></script>
+        <script src="https://unpkg.com/@element-plus/icons-vue/dist/index.iife.js"></script>
+
+        <script>
+            const { createApp, reactive, computed, watch, onMounted } = Vue
+
+            function generateId() {
+                return 'id_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36)
+            }
+
+            const app = createApp({
+                setup() {
+                    const STORAGE_KEY = 'test_checklist_data'
+
+                    // 从 localStorage 加载数据，如果没有则使用默认数据
+                    function loadData() {
+                        try {
+                            const saved = localStorage.getItem(STORAGE_KEY)
+                            if (saved) {
+                                return JSON.parse(saved)
+                            }
+                        } catch (e) {
+                            console.error('加载本地数据失败:', e)
+                        }
+                        // 如果没有本地数据，使用全局数据
+                        return Array.isArray(window.CHECKLIST_DATA) ? window.CHECKLIST_DATA : []
+                    }
+
+                    // 保存数据到 localStorage（辅助函数）
+                    function saveDataToStorage(data) {
+                        try {
+                            localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+                            return true
+                        } catch (e) {
+                            console.error('保存到本地存储失败:', e)
+                            return false
+                        }
+                    }
+
+                    const state = reactive({
+                        list: loadData(),
+                        activeNames: [],
+                        saving: false,
+                        showAutoSaveHint: false,
+                    })
+
+                    // 自动保存防抖定时器
+                    let autoSaveTimer = null
+                    const AUTO_SAVE_DELAY = 2000 // 2秒后自动保存
+
+                    const totalCategories = computed(() => state.list.length)
+
+                    const totalItems = computed(() => {
+                        return state.list.reduce((sum, cat) => sum + cat.items.length, 0)
+                    })
+
+                    const completedItems = computed(() => {
+                        return state.list.reduce((sum, cat) => {
+                            return sum + cat.items.filter((it) => it.done).length
+                        }, 0)
+                    })
+
+                    const completionRate = computed(() => {
+                        if (totalItems.value === 0) return 0
+                        return Math.round((completedItems.value / totalItems.value) * 100)
+                    })
+
+                    // 自动保存函数（保存到 localStorage）
+                    function autoSave() {
+                        clearTimeout(autoSaveTimer)
+                        autoSaveTimer = setTimeout(() => {
+                            saveToLocalStorage(true)
+                        }, AUTO_SAVE_DELAY)
+                    }
+
+                    function addCategory() {
+                        const id = generateId()
+                        state.list.push({ id, name: '新分类', items: [] })
+                        state.activeNames = [id]
+                        autoSave()
+                    }
+
+                    function removeCategory(cIdx) {
+                        if (confirm('确定要删除这个分类吗？')) {
+                            state.list.splice(cIdx, 1)
+                            autoSave()
+                        }
+                    }
+
+                    // 根据标题自动判断优先级
+                    function autoDetectPriority(title) {
+                        if (!title) return 'P1'
+                        const titleLower = title.toLowerCase()
+                        // P0: 包含"登录"、"注册"、"退出"、"创建"、"删除"、"基础"等核心功能
+                        if (
+                            titleLower.includes('登录') ||
+                            titleLower.includes('注册') ||
+                            titleLower.includes('退出') ||
+                            titleLower.includes('创建') ||
+                            titleLower.includes('删除') ||
+                            titleLower.includes('基础') ||
+                            titleLower.includes('发送') ||
+                            titleLower.includes('核心')
+                        ) {
+                            return 'P0'
+                        }
+                        // P2: 包含"优化"、"性能"、"适配"、"提示"等次要功能
+                        if (
+                            titleLower.includes('优化') ||
+                            titleLower.includes('性能') ||
+                            titleLower.includes('适配') ||
+                            titleLower.includes('提示') ||
+                            titleLower.includes('状态')
+                        ) {
+                            return 'P2'
+                        }
+                        // 默认 P1
+                        return 'P1'
+                    }
+
+                    function addItem(cIdx) {
+                        const newTitle = '新测试用例'
+                        state.list[cIdx].items.push({
+                            id: generateId(),
+                            title: newTitle,
+                            desc: '',
+                            priority: autoDetectPriority(newTitle),
+                            done: false,
+                        })
+                        autoSave()
+                    }
+
+                    function removeItem(cIdx, iIdx) {
+                        if (confirm('确定要删除这个用例吗？')) {
+                            state.list[cIdx].items.splice(iIdx, 1)
+                            autoSave()
+                        }
+                    }
+
+                    // 监听标题变化，自动更新优先级和保存
+                    let titleWatchTimer = null
+                    watch(
+                        () => state.list,
+                        () => {
+                            // 先更新优先级（防抖 500ms）
+                            clearTimeout(titleWatchTimer)
+                            titleWatchTimer = setTimeout(() => {
+                                state.list.forEach((cat) => {
+                                    cat.items.forEach((item) => {
+                                        if (item.title) {
+                                            const newPriority = autoDetectPriority(item.title)
+                                            if (item.priority !== newPriority) {
+                                                item.priority = newPriority
+                                            }
+                                        }
+                                    })
+                                })
+                            }, 500)
+
+                            // 然后自动保存（使用 autoSave 函数，它内部已经有防抖）
+                            autoSave()
+                        },
+                        { deep: true }
+                    )
+
+                    // 保存到本地存储（自动保存）
+                    function saveToLocalStorage(isAutoSave = false) {
+                        if (isAutoSave) {
+                            state.saving = true
+                        }
+                        try {
+                            const data = JSON.parse(JSON.stringify(state.list))
+                            const success = saveDataToStorage(data)
+
+                            if (success) {
+                                if (isAutoSave) {
+                                    // 显示自动保存提示
+                                    state.showAutoSaveHint = true
+                                    setTimeout(() => {
+                                        state.showAutoSaveHint = false
+                                    }, 2000)
+                                } else {
+                                    ElementPlus.ElMessage.success('已保存到本地存储')
+                                }
+                            } else {
+                                throw new Error('保存失败')
+                            }
+                        } catch (e) {
+                            console.error('保存失败:', e)
+                            if (!isAutoSave) {
+                                ElementPlus.ElMessage.error(
+                                    '保存失败：' + (e?.message || '未知错误')
+                                )
+                            }
+                        } finally {
+                            if (isAutoSave) {
+                                state.saving = false
+                            }
+                        }
+                    }
+
+                    // 下载文件（手动保存）
+                    function saveToFile() {
+                        state.saving = true
+                        try {
+                            const data = JSON.parse(JSON.stringify(state.list))
+                            const content =
+                                '// Auto-generated. Do not edit manually.\n' +
+                                'window.CHECKLIST_DATA = ' +
+                                JSON.stringify(data, null, 4) +
+                                '\n'
+
+                            const blob = new Blob([content], { type: 'application/javascript' })
+                            const url = URL.createObjectURL(blob)
+                            const a = document.createElement('a')
+                            a.href = url
+                            a.download = 'checklistData.js'
+                            document.body.appendChild(a)
+                            a.click()
+                            document.body.removeChild(a)
+                            URL.revokeObjectURL(url)
+
+                            ElementPlus.ElMessage.success(
+                                '文件已下载，请替换 public/checklistData.js'
+                            )
+                        } catch (e) {
+                            ElementPlus.ElMessage.error('保存失败：' + (e?.message || '未知错误'))
+                        } finally {
+                            state.saving = false
+                        }
+                    }
+
+                    return {
+                        ...state,
+                        totalCategories,
+                        totalItems,
+                        completedItems,
+                        completionRate,
+                        addCategory,
+                        removeCategory,
+                        addItem,
+                        removeItem,
+                        saveToFile,
+                        saveToLocalStorage,
+                    }
+                },
+            })
+
+            app.use(ElementPlus)
+            app.use(ElementPlusIconsVue)
+            app.mount('#app')
+        </script>
+    </body>
+</html>
